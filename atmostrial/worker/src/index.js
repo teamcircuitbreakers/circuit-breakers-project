@@ -157,7 +157,7 @@ async function route(request, env) {
     return json({ data: result.results || [] });
   }
 
-  const match = path.match(/^\/api\/devices\/([^/]+)(?:\/(latest|history|analytics|insights|status))?$/);
+  const match = path.match(/^\/api\/devices\/([^/]+)(?:\/(latest|history|daily|analytics|insights|status))?$/);
   if (!match) return fail(404, "not_found");
   const deviceId = decodeURIComponent(match[1]);
   if (!validId(deviceId)) return fail(400, "invalid_device_id");
@@ -179,6 +179,26 @@ async function route(request, env) {
     return json({ device_id: deviceId, data: result || null });
   }
   const days = rangeDays(url);
+  if (action === "daily") {
+    const today = new Date();
+    const calendarStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - (days - 1))).toISOString();
+    const result = await env.DB.prepare(
+      `WITH daily AS (
+        SELECT device_id, date(observed_at) AS day, COUNT(*) AS reading_count,
+          MIN(temperature_c) AS temperature_min, MAX(temperature_c) AS temperature_max,
+          MIN(humidity_pct) AS humidity_min, MAX(humidity_pct) AS humidity_max
+        FROM readings WHERE device_id = ? AND observed_at >= ?
+        GROUP BY device_id, date(observed_at)
+      )
+      SELECT d.day, d.reading_count, d.temperature_min, d.temperature_max, d.humidity_min, d.humidity_max,
+        (SELECT MIN(r.observed_at) FROM readings r WHERE r.device_id = d.device_id AND date(r.observed_at) = d.day AND r.temperature_c = d.temperature_min) AS temperature_min_at,
+        (SELECT MIN(r.observed_at) FROM readings r WHERE r.device_id = d.device_id AND date(r.observed_at) = d.day AND r.temperature_c = d.temperature_max) AS temperature_max_at,
+        (SELECT MIN(r.observed_at) FROM readings r WHERE r.device_id = d.device_id AND date(r.observed_at) = d.day AND r.humidity_pct = d.humidity_min) AS humidity_min_at,
+        (SELECT MIN(r.observed_at) FROM readings r WHERE r.device_id = d.device_id AND date(r.observed_at) = d.day AND r.humidity_pct = d.humidity_max) AS humidity_max_at
+      FROM daily d ORDER BY d.day ASC`,
+    ).bind(deviceId, calendarStart).all();
+    return json({ device_id: deviceId, days, calendar_timezone: "UTC", data: result.results || [] });
+  }
   const since = new Date(Date.now() - days * 86_400_000).toISOString();
   if (action === "history") {
     const limit = Math.max(1, Math.min(Number(url.searchParams.get("limit") || DEFAULT_HISTORY_LIMIT) || DEFAULT_HISTORY_LIMIT, 1000));
