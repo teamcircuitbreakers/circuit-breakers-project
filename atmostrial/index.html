@@ -28,7 +28,7 @@
     .waiting-card{grid-column:1/-1;background:#f9fbf8;border:1px dashed #dfe7df}
     .insight-row[hidden],.insight-divider[hidden]{display:none}
     @media(max-width:620px){.chart-tooltip{font-size:8px;gap:7px;padding:6px 7px}}
-  </style>
+  .daily-extremes-panel{margin-bottom:14px}.daily-extremes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}.daily-extreme-series{min-width:0;border:1px solid #eef1ed;border-radius:8px;padding:14px}.daily-extreme-series h4{font:600 11px Manrope;margin:0 0 12px}.daily-extreme-list{display:grid;gap:10px}.daily-extreme-row{display:grid;grid-template-columns:66px minmax(0,1fr);gap:9px;align-items:center}.daily-extreme-date b,.daily-extreme-date small{display:block}.daily-extreme-date b{font:9px "DM Sans";color:#536057}.daily-extreme-date small{font:7px "DM Mono";color:#a0aaa1;margin-top:3px}.daily-extreme-row svg{width:100%;height:13px;display:block}.daily-extreme-values{display:grid;grid-template-columns:1fr 1fr;gap:7px;grid-column:2}.daily-extreme-value small,.daily-extreme-value b,.daily-extreme-value time{display:block}.daily-extreme-value small{font:7px "DM Mono";letter-spacing:.5px;color:#9aa39b}.daily-extreme-value b{font:600 10px Manrope;color:#34483a;margin-top:2px}.daily-extreme-value time{font:7px "DM Mono";color:#929d94;margin-top:2px}.daily-extremes-empty{grid-column:1/-1;margin:0;padding:18px;border:1px dashed #e3e9e2;border-radius:7px;color:#89958c;text-align:center;font-size:10px;line-height:1.6}.daily-extreme-empty-row{grid-column:2;color:#9aa39b;font-size:8px}.daily-extremes-caption{margin-top:11px;color:#9aa39b;font-size:8px;line-height:1.5}@media(max-width:620px){.daily-extremes-grid{grid-template-columns:1fr}.daily-extreme-series{padding:12px}}\n  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -126,6 +126,11 @@
           </section>
         </div>
 
+        <section class="panel daily-extremes-panel">
+          <div class="panel-heading"><div><h3>Daily high and low records</h3><p>Full database readings · last 7 UTC calendar days</p></div><span class="small-period">TIMES IN UTC</span></div>
+          <div class="daily-extremes-grid" id="dailyExtremes" aria-live="polite"><p class="daily-extremes-empty">Loading daily records…</p></div>
+          <p class="daily-extremes-caption">Each high and low shows its recorded time. Today’s row is partial until the UTC day ends; missing dates indicate no readings were stored.</p>
+        </section>
         <div class="bottom-grid">
           <section class="panel distribution-panel">
             <div class="panel-heading"><div><h3>Humidity distribution · last 24 hours</h3><p id="distributionContext">Percent of readings in the available 24-hour window</p></div><span class="small-period" id="distributionCount">0 READINGS</span></div>
@@ -188,7 +193,7 @@
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  const state = {chart:"temperature", historyPage:1, historySearch:"", samples:[], hourly:[], insights:[], lastObservedAt:null, analytics:null, uploadIntervals:[], uploadIntervalMs:null, pollInProgress:false, historyLoaded:false, lastPollStartedAt:0};
+  const state = {chart:"temperature", historyPage:1, historySearch:"", samples:[], hourly:[], insights:[], daily:null, lastObservedAt:null, analytics:null, uploadIntervals:[], uploadIntervalMs:null, pollInProgress:false, historyLoaded:false, historyRefreshNeeded:true, analyticsRefreshNeeded:true, dailyRefreshNeeded:true, lastPollStartedAt:0};
   const API_BASE="https://atmos-api.devteam-circuitbreakers.workers.dev";
   const DEVICE_ID="atmos-xiao-c6-01";
   const cadenceStorageKey=`atmos-upload-rhythm:${DEVICE_ID}`;
@@ -321,6 +326,66 @@
     if($("#deviceReadingCount"))$("#deviceReadingCount").textContent=Number(state.analytics?.count||state.samples.length).toLocaleString();
     sparkline("#tempSpark","temperature","#b48e63");
     sparkline("#humiditySpark","humidity","#7e9eaa");
+  }
+  function renderDailyExtremes(){
+    const host=$("#dailyExtremes");if(!host)return;
+    host.replaceChildren();
+    const records=Array.isArray(state.daily?.data)?state.daily.data:[];
+    if(!state.daily){
+      const empty=document.createElement("p");empty.className="daily-extremes-empty";empty.textContent="Daily records will appear after the first successful refresh.";host.append(empty);return;
+    }
+    const byDay=new Map(records.map(row=>[row.day,row]));
+    const days=[];
+    const now=new Date(),todayUtc=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+    for(let offset=6;offset>=0;offset--){
+      const date=new Date(todayUtc-offset*86400000),key=date.toISOString().slice(0,10);
+      days.push({key,date,record:byDay.get(key)||null});
+    }
+    if(!records.length){
+      const empty=document.createElement("p");empty.className="daily-extremes-empty";empty.textContent="No readings were stored during the last 7 UTC calendar days.";host.append(empty);return;
+    }
+    const metrics=[
+      {title:"Temperature",low:"temperature_min",high:"temperature_max",lowAt:"temperature_min_at",highAt:"temperature_max_at",unit:"°C",digits:1,color:"#b48e63"},
+      {title:"Relative humidity",low:"humidity_min",high:"humidity_max",lowAt:"humidity_min_at",highAt:"humidity_max_at",unit:"%",digits:1,color:"#7e9eaa"}
+    ];
+    const svgNs="http://www.w3.org/2000/svg";
+    const dateLabel=date=>new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"}).format(date);
+    const timeLabelUtc=value=>value?new Date(value).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",timeZone:"UTC"})+" UTC":"time unavailable";
+    for(const metric of metrics){
+      const values=records.flatMap(row=>[Number(row[metric.low]),Number(row[metric.high])]).filter(Number.isFinite);
+      const lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
+      const series=document.createElement("section");series.className="daily-extreme-series";
+      const heading=document.createElement("h4");heading.textContent=metric.title;series.append(heading);
+      const list=document.createElement("div");list.className="daily-extreme-list";series.append(list);
+      for(const day of days){
+        const row=document.createElement("div");row.className="daily-extreme-row";
+        const date=document.createElement("div");date.className="daily-extreme-date";
+        const dateName=document.createElement("b");dateName.textContent=dateLabel(day.date);date.append(dateName);
+        const dateMeta=document.createElement("small");dateMeta.textContent=day.record?Number(day.record.reading_count).toLocaleString()+" readings"+(day.key===new Date(todayUtc).toISOString().slice(0,10)?" · partial":""):"no readings";date.append(dateMeta);row.append(date);
+        if(day.record){
+          const low=Number(day.record[metric.low]),high=Number(day.record[metric.high]);
+          const lowX=4+92*(low-lo)/span,highX=4+92*(high-lo)/span;
+          const svg=document.createElementNS(svgNs,"svg");svg.setAttribute("viewBox","0 0 100 12");svg.setAttribute("role","img");
+          svg.setAttribute("aria-label",metric.title+" range from "+low.toFixed(metric.digits)+metric.unit+" to "+high.toFixed(metric.digits)+metric.unit);
+          const track=document.createElementNS(svgNs,"line");track.setAttribute("x1","4");track.setAttribute("x2","96");track.setAttribute("y1","6");track.setAttribute("y2","6");track.setAttribute("stroke","#e8ede8");track.setAttribute("stroke-width","2");svg.append(track);
+          const range=document.createElementNS(svgNs,"line");range.setAttribute("x1",String(lowX));range.setAttribute("x2",String(highX));range.setAttribute("y1","6");range.setAttribute("y2","6");range.setAttribute("stroke",metric.color);range.setAttribute("stroke-width","3");svg.append(range);
+          for(const [x,y] of [[lowX,3.5],[highX,8.5]]){const dot=document.createElementNS(svgNs,"circle");dot.setAttribute("cx",String(x));dot.setAttribute("cy",String(y));dot.setAttribute("r","2.5");dot.setAttribute("fill",metric.color);svg.append(dot);}
+          row.append(svg);
+          const valuesBox=document.createElement("div");valuesBox.className="daily-extreme-values";
+          for(const [name,value,time] of [["LOW",low,day.record[metric.lowAt]],["HIGH",high,day.record[metric.highAt]]]){
+            const cell=document.createElement("div");cell.className="daily-extreme-value";
+            const label=document.createElement("small");label.textContent=name;const number=document.createElement("b");number.textContent=value.toFixed(metric.digits)+metric.unit;
+            const at=document.createElement("time");at.textContent=timeLabelUtc(time);
+            cell.append(label,number,at);valuesBox.append(cell);
+          }
+          row.append(valuesBox);
+        }else{
+          const none=document.createElement("div");none.className="daily-extreme-empty-row";none.textContent="No stored sensor readings for this UTC date.";row.append(none);
+        }
+        list.append(row);
+      }
+      host.append(series);
+    }
   }
   function drawChart(canvas, key="temperature", compare=false, weekly=false){
     if(!canvas)return;
@@ -482,7 +547,14 @@
     const divider=$(".insight-divider");if(divider)divider.hidden=!items.length;
     const intro=$("#intelligenceIntroText");if(intro){const count=Number(state.analytics?.count||0);intro.textContent=count?"Showing calculated summaries for "+count.toLocaleString()+" readings in the last seven days, plus recent readings for 24-hour calculations.":"No sensor measurements are available in the current analytics period.";}
   }
-  async function getJson(url){const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("api_unavailable");return response.json()}
+  async function getJson(url){
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(url,{cache:"no-store",signal:controller.signal});
+      if(!response.ok)throw new Error("api_unavailable");
+      return await response.json();
+    }finally{clearTimeout(timeout);}
+  }
 
   async function pollCloud(){
     if(state.pollInProgress)return;
@@ -496,6 +568,7 @@
       if(!Number.isFinite(newest.time.getTime())||!Number.isFinite(newest.temperature)||!Number.isFinite(newest.humidity))throw new Error("invalid_reading");
 
       const changed=state.lastObservedAt!==latest.data.observed_at;
+      if(changed){state.historyRefreshNeeded=true;state.analyticsRefreshNeeded=true;state.dailyRefreshNeeded=true;}
       const retained=state.samples.filter(x=>x.time.getTime()!==newest.time.getTime());
       retained.push(newest);
       state.samples=retained.sort((a,b)=>a.time-b.time).slice(-2000);
@@ -505,12 +578,14 @@
       updateMetrics();
       setDataSource("device","Latest sensor reading received · "+newest.time.toLocaleString([], {dateStyle:"medium",timeStyle:"short"}));
       let receivedAt=newest.time;
-      const shouldLoadHistory=changed||!state.historyLoaded;
-      const shouldLoadAnalytics=changed||!state.analytics;
-      const [statusResult,historyResult,analyticsResult]=await Promise.allSettled([
+      const shouldLoadHistory=state.historyRefreshNeeded||!state.historyLoaded;
+      const shouldLoadAnalytics=state.analyticsRefreshNeeded||!state.analytics;
+      const shouldLoadDaily=state.dailyRefreshNeeded||!state.daily;
+      const [statusResult,historyResult,analyticsResult,dailyResult]=await Promise.allSettled([
         getJson(base+"/status"),
         shouldLoadHistory?getJson(base+"/history?days=90&limit=1000"):Promise.resolve(null),
-        shouldLoadAnalytics?getJson(base+"/analytics?days=7"):Promise.resolve(null)
+        shouldLoadAnalytics?getJson(base+"/analytics?days=7"):Promise.resolve(null),
+        shouldLoadDaily?getJson(base+"/daily?days=7"):Promise.resolve(null)
       ]);
 
       if(statusResult.status==="fulfilled"&&statusResult.value){
@@ -521,11 +596,14 @@
         const rows=historyResult.value.data.map(x=>({time:new Date(x.observed_at),temperature:Number(x.temperature_c),humidity:Number(x.humidity_pct),batchId:x.batch_id})).filter(x=>Number.isFinite(x.time.getTime())&&Number.isFinite(x.temperature)&&Number.isFinite(x.humidity));
         if(!rows.some(x=>x.time.getTime()===newest.time.getTime()))rows.push(newest);
         state.samples=rows.sort((a,b)=>a.time-b.time).slice(-2000);
-        state.historyLoaded=true;
+        state.historyLoaded=true;state.historyRefreshNeeded=false;
       }
       if(analyticsResult.status==="fulfilled"&&analyticsResult.value){
         state.hourly=Array.isArray(analyticsResult.value.hourly)?analyticsResult.value.hourly:[];
-        state.analytics=analyticsResult.value;
+        state.analytics=analyticsResult.value;state.analyticsRefreshNeeded=false;
+      }
+      if(dailyResult.status==="fulfilled"&&dailyResult.value&&Array.isArray(dailyResult.value.data)){
+        state.daily=dailyResult.value;state.dailyRefreshNeeded=false;
       }
       try{learnCadenceFromHistory(state.samples);}catch(error){console.error("Atmos upload rhythm update failed",error);}
 
@@ -549,6 +627,7 @@
       safeRender("insights",renderInsights);
       safeRender("overview insights",updateOverviewInsights);
       safeRender("scatter plot",makeScatter);
+      safeRender("daily extremes",renderDailyExtremes);
     }catch(error){
       console.error("Atmos dashboard refresh failed",error);
       setDataSource(state.samples.length?"offline":"waiting",state.samples.length?"Connection unavailable · showing saved sensor readings":"Cannot reach the sensor service yet · retrying automatically");
@@ -728,11 +807,13 @@
   $("#lastSync").textContent=$("#deviceSync").textContent="No upload received";
   $("#intelligenceIntroText").textContent="Calculated summaries will appear from the latest sensor measurements.";
   $("#historyRows").innerHTML='<tr><td colspan="5">Waiting for the first reading from your Atmos device.</td></tr>';
-  updateCadenceUI();setDataSource("waiting","Waiting for the first sensor upload");renderCharts();updateMetrics();updateDistribution();updateAnalytics();renderHistory();renderInsights();updateOverviewInsights();makeScatter();
+  updateCadenceUI();setDataSource("waiting","Waiting for the first sensor upload");renderCharts();updateMetrics();updateDistribution();updateAnalytics();renderHistory();renderInsights();updateOverviewInsights();makeScatter();renderDailyExtremes();
   pollCloud().finally(schedulePoll);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshOnResume();else clearTimeout(pollTimer)});
   window.addEventListener("pageshow",refreshOnResume);
   window.addEventListener("focus",refreshOnResume);
+  window.addEventListener("online",refreshOnResume);
+  setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-(state.lastPollStartedAt||0)>Math.max(30000,pollDelayMs()*2))refreshOnResume();},30000);
   window.addEventListener("resize",renderCharts);
 })();
   </script>
