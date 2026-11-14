@@ -10,6 +10,7 @@ An isolated Worker and D1 schema for the Atmos ESP32-C6 + DHT11 project. The bac
 - `GET /api/devices` — public device list, excluding credentials.
 - `GET /api/devices/:id/latest`
 - `GET /api/devices/:id/history?days=7&limit=500`
+- `GET /api/devices/:id/daily?days=7` — UTC calendar-day extrema with the exact timestamp for each high and low.
 - `GET /api/devices/:id/analytics?days=7`
 - `GET /api/devices/:id/insights?days=7`
 - `GET /api/devices/:id/status`
