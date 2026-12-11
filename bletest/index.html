@@ -1,48 +1,917 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><link rel="canonical" href="https://www.teamcircuitbreakers.in/bletest/"><title>Circuit Breakers · RFID Terminal</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1118;--panel:#121c27;--panel2:#172432;--line:#2b3b4b;--text:#edf5fb;--muted:#9db0c0;--green:#46e0a0;--blue:#6db7ff;--amber:#ffd166;--red:#ff737d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c3548 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px 16px;font-weight:750;background:var(--green);color:#07150f}button:disabled{opacity:.42;cursor:not-allowed}.secondary{background:#263747;color:var(--text);border:1px solid #3a5062}.danger{background:#3b2028;color:#ffdce0;border:1px solid #78404a}.shell{width:min(1100px,100%);margin:auto;padding:24px 16px 40px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#46e0a0,#6db7ff);color:#07150f;font-size:24px;font-weight:900}.eyebrow{color:var(--green);font-size:11px;letter-spacing:.16em;font-weight:850}.brand h1{font-size:20px;margin:2px 0}.muted{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;white-space:nowrap}.pill.good{color:var(--green);border-color:#286e56}.pill.bad{color:var(--red);border-color:#78404a}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px}.panel{background:linear-gradient(160deg,#152230,#101923);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 32px #0002}.panel h2{font-size:16px;margin:0 0 14px}.terminal{padding:24px;text-align:center;background:linear-gradient(150deg,#142b2b,#12202b);border-color:#285448;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center}.orb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#1b3936;border:1px solid #34715e;color:var(--green);font-size:30px;margin-bottom:16px}.orb.scanning{animation:pulse 1.3s infinite}.orb.detected{background:#204431;border-color:var(--green)}.orb.error{background:#41242b;border-color:var(--red);color:var(--red)}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #46e0a022;transform:scale(1)}50%{box-shadow:0 0 0 13px #46e0a000;transform:scale(1.04)}}.status-title{font-size:clamp(23px,4vw,31px);font-weight:850;letter-spacing:-.03em;margin:0 0 7px}.status-desc{color:var(--muted);max-width:440px;margin:0 auto 18px}.uid{font:700 18px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;background:#091219;border:1px dashed #3c5666;padding:12px 16px;border-radius:12px;min-width:min(100%,260px);margin:0 0 18px;overflow-wrap:anywhere}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.actions button{min-width:145px}.steps{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}.step{font-size:11px;color:#8fa6b6;padding:6px 9px;border-radius:999px;border:1px solid #2b414e}.step.active{color:var(--green);border-color:#35745d;background:#16312a}.right{display:flex;flex-direction:column;gap:16px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input{width:100%;padding:12px 13px;border-radius:11px;background:#09131c;border:1px solid #334657;color:var(--text);outline:none}.field input:focus{border-color:var(--blue)}.pinrow{display:flex;gap:8px}.pinrow input{min-width:0}.pinrow button{padding:10px 12px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:15px}.tab{padding:11px 6px;background:#1b2a38;color:var(--muted);border:1px solid #2e4152}.tab.active{background:#16382e;color:var(--green);border-color:#32765b}.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}.amount{background:#1b2a38;color:var(--text);border:1px solid #34485a;padding:10px}.amount.active{border-color:var(--green);color:var(--green);background:#18352e}.money{font-size:29px;font-weight:850;letter-spacing:-.04em}.money small{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0}.rowbetween{display:flex;justify-content:space-between;align-items:center;gap:12px}.log{display:flex;flex-direction:column;gap:9px;max-height:240px;overflow:auto}.logitem{border:1px solid #293c4c;border-radius:11px;padding:10px 12px;background:#0e1821}.logitem strong{display:block;font-size:12px}.logitem span{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.history{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:8px}.historyrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #293846;padding:9px 0}.notice{font-size:12px;color:var(--muted);margin-top:13px}.toast{display:none;padding:11px 13px;border-radius:11px;margin-bottom:14px;border:1px solid var(--line);background:#152331}.toast.show{display:block}.toast.error{border-color:#78404a;color:#ffdce0}.toast.ok{border-color:#286e56;color:var(--green)}.tiny{font-size:11px;color:var(--muted)}footer{text-align:center;color:#708596;font-size:11px;margin-top:20px}@media(max-width:760px){.layout{grid-template-columns:1fr}.shell{padding:16px 12px 28px}.top{align-items:flex-start}.panel{padding:16px}.terminal{min-height:290px}.pill{white-space:normal;text-align:center}}
-</style></head>
-<body><main class="shell">
-<header class="top"><div class="brand"><div class="logo">CB</div><div><div class="eyebrow">TEAM CIRCUIT BREAKERS</div><h1>RFID Payment Terminal</h1><div class="muted" style="font-size:12px">ESP32 · Contactless card demo · <a href="https://www.teamcircuitbreakers.in/bletest/" style="color:var(--blue)">Main terminal link</a></div></div></div><div id="connectionPill" class="pill">● Terminal disconnected</div></header>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div class="layout"><section class="panel terminal" aria-live="polite"><div id="orb" class="orb">⌁</div><div id="statusTitle" class="status-title">Ready to connect</div><p id="statusDesc" class="status-desc">Connect to the ESP32 terminal, then start a scan. The display will update when a card is detected.</p><div id="uidBox" class="uid">NO CARD DETECTED</div><div class="actions"><button id="connectBtn">Connect terminal</button><button id="scanBtn" disabled>Start card scan</button><button id="cancelBtn" class="secondary" disabled>Cancel scan</button></div><div class="steps"><span id="stepConnect" class="step active">1 · Connect</span><span id="stepWait" class="step">2 · Waiting for card</span><span id="stepCard" class="step">3 · Card detected</span></div><p class="notice">Keep the card near the reader until “Card detected” appears. This terminal reads the card UID; it does not authenticate the physical card.</p></section>
-<aside class="right"><section class="panel"><h2>Operator access</h2><div class="field"><label for="pin">Operator PIN</label><div class="pinrow"><input id="pin" type="password" autocomplete="off" value="6@4p2B;t&amp;x(." placeholder="Worker ADMIN_PIN"><button id="showPin" class="secondary" type="button">Show</button></div></div><div class="field"><label for="apiUrl">Wallet API URL</label><input id="apiUrl" type="url" value="https://rfid-wallet-api.devteam-circuitbreakers.workers.dev" spellcheck="false"></div><button id="checkApi" class="secondary" style="width:100%">Check API connection</button><p class="notice">Testing mode: the operator PIN is prefilled in this page source. Anyone who can view the HTML can read it, so rotate the Worker secret before using anything beyond a private demo.</p></section>
-<section class="panel"><h2>Transaction</h2><div class="tabs"><button class="tab active" data-mode="credit">Load money</button><button class="tab" data-mode="debit">Spend</button><button class="tab" data-mode="history">History</button></div><div id="amountArea"><div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" max="100000" step="0.01" value="50.00" inputmode="decimal"></div><div class="amounts"><button class="amount" data-amount="20">₹20</button><button class="amount active" data-amount="50">₹50</button><button class="amount" data-amount="100">₹100</button></div><button id="transactBtn" style="width:100%" disabled>Scan a card to continue</button></div><div id="historyArea" hidden><button id="historyBtn" class="secondary" style="width:100%" disabled>Load card history</button></div><div style="margin-top:18px"><div class="rowbetween"><span class="muted" style="font-size:12px">Selected card balance</span><span id="balanceLabel" class="tiny">No card selected</span></div><div id="balance" class="money">— <small>INR</small></div><div id="history" class="history" style="margin-top:8px"></div></div></section>
-<section class="panel"><div class="rowbetween"><h2 style="margin:0">Terminal activity</h2><button id="clearLog" class="secondary" style="padding:7px 10px;font-size:11px">Clear</button></div><div id="log" class="log" style="margin-top:12px"><div class="logitem"><strong>Terminal ready</strong><span>Connect the ESP32 to begin.</span></div></div></section></aside></div>
-<footer>DEMO STORED-VALUE WALLET · Do not use for real money or sensitive credentials.</footer></main>
-<script>
-(() => {
-'use strict';
-const SITE_URL='https://www.teamcircuitbreakers.in/bletest/';
-const SERVICE='12345678-1234-1234-1234-1234567890ab';
-const COMMAND='abcdefab-1234-1234-1234-abcdefabcdef';
-const TELEMETRY='abcdefab-1234-1234-1234-abcdefabcdee';
-const $=id=>document.getElementById(id);
-let device=null, server=null, commandChar=null, telemetryChar=null, mode='credit', uid='', scanning=false, busy=false, lastUid='';
-const setStatus=(title,desc,state='ready')=>{ $('statusTitle').textContent=title; $('statusDesc').textContent=desc; $('orb').className='orb'+(state==='scanning'?' scanning':state==='detected'?' detected':state==='error'?' error':''); $('orb').textContent=state==='scanning'?'⌁':state==='detected'?'✓':state==='error'?'!':'⌁'; };
-const toast=(msg,type='')=>{const t=$('toast');t.textContent=msg;t.className='toast show'+(type?' '+type:'');};
-const log=(title,detail='')=>{const el=document.createElement('div');el.className='logitem';const a=document.createElement('strong');a.textContent=title;const b=document.createElement('span');b.textContent=new Date().toLocaleTimeString()+(detail?' · '+detail:'');el.append(a,b);$('log').prepend(el);while($('log').children.length>12)$('log').lastElementChild.remove();};
-const setConnection=connected=>{const p=$('connectionPill');p.textContent=connected?'● ESP32 connected':'● Terminal disconnected';p.className='pill '+(connected?'good':'');$('connectBtn').textContent=connected?'Disconnect terminal':'Connect terminal';$('scanBtn').disabled=!connected||scanning||busy;$('cancelBtn').disabled=!connected||!scanning;$('transactBtn').disabled=!uid||busy;$('historyBtn').disabled=!uid||busy;$('stepConnect').classList.toggle('active',connected);};
-const apiBase=()=>{let v=$('apiUrl').value.trim().replace(/\/+$/,'');if(!v||v.includes('YOUR-SUBDOMAIN'))throw Error('Set Wallet API URL to your deployed Cloudflare Worker URL first.');return v;};
-async function api(path, options={}) {const pin=$('pin').value.trim();if(!pin)throw Error('Enter the operator PIN: the ADMIN_PIN secret you configured in Cloudflare.');const base=apiBase();let r;try{r=await fetch(base+path,{...options,headers:{'Content-Type':'application/json','X-Admin-Pin':pin,...(options.headers||{})}})}catch(e){throw Error('Could not reach the Worker. Check the API URL, deployment and ALLOWED_ORIGIN CORS setting.');}let data;try{data=await r.json()}catch{throw Error('Worker returned a non-JSON response (HTTP '+r.status+'). Check the Worker URL/deployment.');}if(!r.ok||data.ok===false)throw Error(data.error||data.message||('API error HTTP '+r.status));return data;}
-function money(paise){return '₹'+(Number(paise||0)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function validUid(s){return /^(?:[0-9A-F]{8}|[0-9A-F]{14}|[0-9A-F]{20})$/.test(s);}
-function setUid(value){const next=String(value||'').trim().toUpperCase();if(!validUid(next))return;uid=next;lastUid=next;$('uidBox').textContent=uid;$('balanceLabel').textContent='UID '+uid;$('balance').innerHTML='— <small>INR · loading…</small>';$('stepWait').classList.remove('active');$('stepCard').classList.add('active');setStatus('Card detected','Card UID received from the reader. Fetching the latest balance…','detected');log('Card detected',uid);scanning=false;setConnection(!!device&&device.gatt.connected);refreshBalance().catch(e=>{toast(e.message,'error');log('Balance lookup failed',e.message);$('balance').textContent='Unavailable';});}
-async function refreshBalance(){if(!uid)return;const d=await api('/api/balance?uid='+encodeURIComponent(uid));const bal=d.balancePaise??d.balance_paise??d.balance??0;$('balance').innerHTML=money(bal)+' <small>INR</small>';log('Balance refreshed',money(bal));}
-function onNotification(event){const raw=new TextDecoder().decode(event.target.value).replace(/[\0\r\n]/g,'').trim().toUpperCase();if(!raw)return;log('Reader message',raw);if(raw==='CANCELLED'){scanning=false;setConnection(!!device&&device.gatt.connected);setStatus('Scan cancelled','The reader is no longer waiting for a card.');$('stepWait').classList.remove('active');return;}if(validUid(raw)){setUid(raw);return;}if(raw==='WAITING'||raw==='SCANNING'){scanning=true;setStatus('Waiting for card','Bring an RFID card close to the reader. Keep it there until detected.','scanning');$('stepWait').classList.add('active');}}
-async function connect(){if(device?.gatt?.connected){if(scanning)await cancelScan();device.gatt.disconnect();return;}if(!navigator.bluetooth){toast('Web Bluetooth is unavailable here. Open this page in Chrome or Edge over HTTPS.','error');return;}try{device=await navigator.bluetooth.requestDevice({filters:[{name:'Pushkar-ESP32'}],optionalServices:[SERVICE]});device.addEventListener('gattserverdisconnected',()=>{server=null;commandChar=null;telemetryChar=null;scanning=false;setConnection(false);setStatus('Terminal disconnected','Reconnect to the ESP32 to scan another card.');log('ESP32 disconnected');});server=await device.gatt.connect();const service=await server.getPrimaryService(SERVICE);commandChar=await service.getCharacteristic(COMMAND);try{telemetryChar=await service.getCharacteristic(TELEMETRY);await telemetryChar.startNotifications();telemetryChar.addEventListener('characteristicvaluechanged',onNotification);}catch(e){log('Reader status channel unavailable','UID notifications may still work if firmware sends them on this characteristic.');}setConnection(true);setStatus('Terminal connected','Ready. Select Load money or Spend, then start a card scan.');log('ESP32 connected',device.name||'Pushkar-ESP32');toast('Connected to RFID terminal.','ok');}catch(e){toast(e.message||'Could not connect to the ESP32.','error');log('Connection failed',e.message||'Bluetooth error');}}
-async function sendCommand(cmd){if(!commandChar)throw Error('Connect the ESP32 terminal first.');await commandChar.writeValue(new TextEncoder().encode(cmd));}
-async function startScan(){if(!commandChar)return toast('Connect the ESP32 terminal first.','error');if(busy)return;try{uid='';$('uidBox').textContent='WAITING FOR CARD…';$('balance').innerHTML='— <small>INR</small>';$('balanceLabel').textContent='Waiting for card';$('history').replaceChildren();$('stepCard').classList.remove('active');$('stepWait').classList.add('active');scanning=true;setConnection(true);setStatus('Waiting for card','Reader activated. Tap or hold an RFID card near the module now.','scanning');log('Scan started','Waiting for RFID card');await sendCommand('SCAN');toast('Scanner active — waiting for card.','ok');}catch(e){scanning=false;setConnection(!!device&&device.gatt.connected);setStatus('Could not start scan',e.message,'error');toast(e.message,'error');log('Scan start failed',e.message);}}
-async function cancelScan(){if(!commandChar)return;try{await sendCommand('CANCEL');}catch(e){log('Cancel command failed',e.message);}scanning=false;setConnection(!!device&&device.gatt.connected);$('stepWait').classList.remove('active');setStatus('Scan cancelled','Ready when you are. Start a new scan whenever you want.');$('uidBox').textContent=uid||'NO CARD DETECTED';log('Scan cancelled');}
-function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('amountArea').hidden=mode==='history';$('historyArea').hidden=mode!=='history';$('transactBtn').textContent=mode==='credit'?'Load '+money(Math.round(Number($('amount').value||0)*100)):'Spend '+money(Math.round(Number($('amount').value||0)*100));}
-async function transact(){if(!uid)return toast('Scan a card first.','error');if(mode==='history')return loadHistory();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<.01||amount>100000)return toast('Enter an amount from ₹0.01 to ₹100,000.','error');const amountPaise=Math.round(amount*100);busy=true;setConnection(!!device&&device.gatt.connected);$('transactBtn').textContent='Processing…';try{const d=await api('/api/'+mode,{method:'POST',body:JSON.stringify({uid,amountPaise,requestId:crypto.randomUUID()})});const bal=d.balancePaise??d.balance_paise??d.balanceAfterPaise??d.balance_after_paise;if(bal!==undefined)$('balance').innerHTML=money(bal)+' <small>INR</small>';else await refreshBalance();toast((mode==='credit'?'Money loaded: ':'Payment successful: ')+money(amountPaise),'ok');log(mode==='credit'?'Money loaded':'Payment completed',money(amountPaise)+' · '+uid);await loadHistory();setStatus('Transaction successful',mode==='credit'?'Money was added to the demo wallet.':'Demo payment completed.','detected');}catch(e){toast('Transaction result: '+e.message+' Check balance/history before retrying.','error');log('Transaction error',e.message);}finally{busy=false;setConnection(!!device&&device.gatt.connected);setMode(mode);}}
-async function loadHistory(){if(!uid)return toast('Scan a card first.','error');try{const d=await api('/api/history?uid='+encodeURIComponent(uid));const rows=d.transactions||d.history||d.results||[];$('history').replaceChildren();if(!rows.length){const p=document.createElement('div');p.className='tiny';p.textContent='No transactions found for this card.';$('history').append(p);}else rows.slice(0,8).forEach(row=>{const el=document.createElement('div');el.className='historyrow';const left=document.createElement('span');left.textContent=String(row.type||'transaction').toUpperCase()+' · '+(row.created_at||row.createdAt||'');const right=document.createElement('strong');const amt=row.amountPaise??row.amount_paise??0;right.textContent=money(amt);right.style.color=row.type==='credit'?'var(--green)':'var(--amber)';el.append(left,right);$('history').append(el);});log('History loaded',rows.length+' transaction(s)');}catch(e){toast(e.message,'error');log('History lookup failed',e.message);}}
-$('connectBtn').addEventListener('click',connect);$('scanBtn').addEventListener('click',startScan);$('cancelBtn').addEventListener('click',cancelScan);$('transactBtn').addEventListener('click',transact);$('historyBtn').addEventListener('click',loadHistory);$('checkApi').addEventListener('click',async()=>{try{const base=apiBase();const r=await fetch(base+'/api/health');if(!r.ok)throw Error('Health endpoint returned HTTP '+r.status);const d=await r.json();toast('Worker is reachable'+(d.ok?' and healthy.':'.'),'ok');log('API health check','reachable');}catch(e){toast(e.message,'error');log('API check failed',e.message);}});$('showPin').addEventListener('click',()=>{$('pin').type=$('pin').type==='password'?'text':'password';$('showPin').textContent=$('pin').type==='password'?'Show':'Hide';});document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>{$('amount').value=b.dataset.amount;document.querySelectorAll('[data-amount]').forEach(x=>x.classList.toggle('active',x===b));setMode(mode);}));$('amount').addEventListener('input',()=>setMode(mode));$('clearLog').addEventListener('click',()=>$('log').replaceChildren());
-if(!navigator.bluetooth){$('connectBtn').textContent='Bluetooth unavailable';$('connectBtn').disabled=true;setStatus('Use Chrome or Edge','Web Bluetooth needs a supported browser and an HTTPS page.');}
-})();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GP-02 Telemetry · BLE Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface-1: #131418;
+      --surface-2: #1b1d23;
+      --surface-3: #242730;
+      --border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f1f3f8;
+      --text-secondary: #9aa0b2;
+      --accent: #8ab4f8;
+      --accent-container: rgba(138, 180, 248, 0.14);
+      --success: #81c995;
+      --success-container: rgba(129, 201, 149, 0.14);
+      --warning: #fdd663;
+      --warning-container: rgba(253, 214, 99, 0.14);
+      --danger: #f28b82;
+      --danger-container: rgba(242, 139, 130, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Google Sans Flex', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Header (Google Home Style) */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+      animation: fadeSlideDown 0.6s var(--ease-spring) both;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--accent-container);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--ease-spring), background 0.3s ease;
+    }
+
+    .brand-icon.connected {
+      background: var(--success-container);
+      color: var(--success);
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Pill Connect Button */
+    .btn-pill {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--accent);
+      color: #071326;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.3s ease, background 0.3s ease;
+      box-shadow: 0 6px 20px rgba(138, 180, 248, 0.22);
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .btn-pill:active {
+      transform: scale(0.96);
+    }
+
+    .btn-pill.connected {
+      background: var(--surface-2);
+      color: var(--success);
+      border: 1px solid rgba(129, 201, 149, 0.3);
+      box-shadow: none;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      position: relative;
+    }
+
+    .btn-pill.connected .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--success);
+      animation: ripple 1.8s infinite ease-out;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      transition: transform 0.4s var(--ease-spring), background 0.3s ease, border-color 0.3s ease;
+      animation: cardRise 0.65s var(--ease-spring) both;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.06s; }
+    .card:nth-child(3) { animation-delay: 0.12s; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .status-chip {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      transition: all 0.35s var(--ease-spring);
+    }
+
+    .status-chip.locked {
+      background: var(--success-container);
+      color: var(--success);
+    }
+
+    .status-chip.searching {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Map Container */
+    .map-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .map-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: invert(90%) hue-rotate(180deg) contrast(95%);
+      transition: opacity 0.45s ease;
+    }
+
+    .map-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: radial-gradient(circle at center, #191c24 0%, #101115 100%);
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .map-placeholder.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .radar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-container);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .radar::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid rgba(138, 180, 248, 0.35);
+      animation: ripple 2.2s infinite ease-out;
+    }
+
+    /* Coordinates Banner */
+    .coord-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .coord-values {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .coord-values span {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .coord-values strong {
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    /* Action Tiles (Google Home Control Pills) */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tile-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: transform 0.25s var(--ease-spring), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tile-btn:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: rgba(138, 180, 248, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .tile-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .tile-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tile-btn.primary-tile {
+      background: var(--accent-container);
+      border-color: rgba(138, 180, 248, 0.25);
+      color: var(--accent);
+    }
+
+    .tile-btn span {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Right Column Metrics */
+    .metrics-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* HDOP Dial Card */
+    .hdop-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface-2);
+      padding: 16px;
+      border-radius: var(--radius-lg);
+    }
+
+    .hdop-info h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      transition: color 0.3s ease;
+    }
+
+    .hdop-info p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 68px;
+      height: 68px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 6;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 176;
+      stroke-dashoffset: 176;
+      transition: stroke-dashoffset 0.7s var(--ease-spring), stroke 0.4s ease;
+    }
+
+    .ring-label {
+      position: absolute;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Telemetry Mini Cards */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mini-tile {
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.3s ease;
+    }
+
+    .mini-tile .label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-tile .value {
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-tile .unit {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-left: 2px;
+    }
+
+    /* Saved Waypoints Drawer */
+    .waypoints-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .waypoint-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      animation: fadeSlideUp 0.35s var(--ease-spring) both;
+    }
+
+    .waypoint-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #282b34;
+      color: var(--text-primary);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: transform 0.4s var(--ease-spring), opacity 0.3s ease;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" id="brandIcon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>GP-02 Live Tracker</h1>
+          <p id="subStatus">Ready to pair via Web Bluetooth</p>
+        </div>
+      </div>
+
+      <button class="btn-pill" id="connectBtn">
+        <span class="pulse-dot"></span>
+        <span id="connectLabel">Connect ESP32</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="grid">
+      <!-- Left: Google Maps & Navigation Controls -->
+      <section class="card map-card">
+        <div class="card-header">
+          <div class="card-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+              <line x1="9" y1="3" x2="9" y2="18"/>
+              <line x1="15" y1="6" x2="15" y2="21"/>
+            </svg>
+            <span>Live Map View</span>
+          </div>
+          <span class="status-chip" id="fixChip">Disconnected</span>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe id="gmapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-placeholder" id="mapPlaceholder">
+            <div class="radar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+              </svg>
+            </div>
+            <strong style="color: var(--text-primary); font-weight: 500;">Awaiting Satellite Fix</strong>
+            <span style="font-size: 0.8rem; max-width: 260px;">Connect to your ESP32 over Bluetooth. Google Maps will center automatically once valid coordinates arrive.</span>
+          </div>
+        </div>
+
+        <div class="coord-row">
+          <div class="coord-values">
+            <span>Latitude / Longitude</span>
+            <strong id="coordText">--.------, --.------</strong>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--text-secondary);" id="utcText">UTC --:--:--</span>
+        </div>
+
+        <!-- Google Maps Integration Controls -->
+        <div class="action-grid">
+          <button class="tile-btn primary-tile" id="directionsBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+            </svg>
+            <span>Get Directions</span>
+          </button>
+
+          <button class="tile-btn" id="openMapsBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>Open in Maps</span>
+          </button>
+
+          <button class="tile-btn" id="pinBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Pin Waypoint</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Signal Quality & Telemetry -->
+      <div class="metrics-stack">
+        <section class="card">
+          <div class="card-header">
+            <div class="card-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+              <span>Signal Geometry & Telemetry</span>
+            </div>
+            <span style="font-size: 0.76rem; color: var(--text-secondary);" id="bytesText">0 B RX</span>
+          </div>
+
+          <div class="hdop-hero">
+            <div class="hdop-info">
+              <span style="font-size: 0.74rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em;">HDOP Precision</span>
+              <h2 id="hdopVal">--.--</h2>
+              <p id="hdopRating">Waiting for telemetry</p>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 68 68">
+                <circle class="ring-bg" cx="34" cy="34" r="28"></circle>
+                <circle class="ring-progress" id="hdopRing" cx="34" cy="34" r="28"></circle>
+              </svg>
+              <span class="ring-label" id="hdopPct">--%</span>
+            </div>
+          </div>
+
+          <div class="mini-grid" style="margin-top: 12px;">
+            <div class="mini-tile">
+              <div class="label">Satellites</div>
+              <div class="value" id="satsVal">--</div>
+            </div>
+            <div class="mini-tile">
+              <div class="label">Altitude</div>
+              <div class="value"><span id="altVal">--</span><span class="unit">m</span></div>
+            </div>
+            <div class="mini-tile">
+              <div class="label">Speed</div>
+              <div class="value"><span id="spdVal">--</span><span class="unit">km/h</span></div>
+            </div>
+            <div class="mini-tile">
+              <div class="label">Course</div>
+              <div class="value"><span id="crsVal">--</span><span class="unit">°</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pinned Waypoints Card -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Pinned Waypoints</span>
+            </div>
+            <button id="copyBtn" style="background:none;border:none;color:var(--accent);font-size:0.78rem;cursor:pointer;font-family:inherit;" disabled>Copy Coords</button>
+          </div>
+          <div class="waypoints-list" id="waypointsList">
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">No waypoints pinned yet. Lock a GPS fix and tap <strong>Pin Waypoint</strong>.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+    const TX_CHAR_UUID = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+
+    let bleDevice = null;
+    let rxBuffer = '';
+    let latestLat = null;
+    let latestLon = null;
+    let lastMapUpdate = 0;
+
+    const connectBtn = document.getElementById('connectBtn');
+    const connectLabel = document.getElementById('connectLabel');
+    const brandIcon = document.getElementById('brandIcon');
+    const subStatus = document.getElementById('subStatus');
+    const fixChip = document.getElementById('fixChip');
+    const mapPlaceholder = document.getElementById('mapPlaceholder');
+    const gmapFrame = document.getElementById('gmapFrame');
+    const coordText = document.getElementById('coordText');
+    const utcText = document.getElementById('utcText');
+    const hdopVal = document.getElementById('hdopVal');
+    const hdopRating = document.getElementById('hdopRating');
+    const hdopRing = document.getElementById('hdopRing');
+    const hdopPct = document.getElementById('hdopPct');
+    const satsVal = document.getElementById('satsVal');
+    const altVal = document.getElementById('altVal');
+    const spdVal = document.getElementById('spdVal');
+    const crsVal = document.getElementById('crsVal');
+    const bytesText = document.getElementById('bytesText');
+    const directionsBtn = document.getElementById('directionsBtn');
+    const openMapsBtn = document.getElementById('openMapsBtn');
+    const pinBtn = document.getElementById('pinBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const waypointsList = document.getElementById('waypointsList');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function updateHdopVisual(hdop) {
+      hdopVal.textContent = hdop.toFixed(2);
+      const circumference = 176;
+      let quality = 0;
+      let label = 'Poor geometry (> 20)';
+      let color = 'var(--danger)';
+
+      if (hdop <= 2.0) {
+        quality = 98;
+        label = 'Excellent precision';
+        color = 'var(--success)';
+      } else if (hdop <= 5.0) {
+        quality = 80;
+        label = 'Good outdoor lock';
+        color = 'var(--success)';
+      } else if (hdop <= 10.0) {
+        quality = 55;
+        label = 'Moderate sky view';
+        color = 'var(--warning)';
+      } else if (hdop <= 20.0) {
+        quality = 30;
+        label = 'Fair — move closer to sky';
+        color = 'var(--warning)';
+      } else {
+        quality = 12;
+        label = 'Weak geometry — acquiring';
+        color = 'var(--danger)';
+      }
+
+      const offset = circumference - (quality / 100) * circumference;
+      hdopRing.style.strokeDashoffset = offset;
+      hdopRing.style.stroke = color;
+      hdopVal.style.color = color;
+      hdopRating.textContent = label;
+      hdopPct.textContent = quality + '%';
+    }
+
+    function handleTelemetry(data) {
+      satsVal.textContent = data.sats ?? 0;
+      altVal.textContent = (data.alt ?? 0).toFixed(1);
+      spdVal.textContent = (data.spd ?? 0).toFixed(1);
+      crsVal.textContent = (data.crs ?? 0).toFixed(0);
+      utcText.textContent = 'UTC ' + (data.utc || '--:--:--');
+      bytesText.textContent = (data.chars || 0) + ' B UART';
+
+      if (typeof data.hdop === 'number') {
+        updateHdopVisual(data.hdop);
+      }
+
+      if (data.fix && data.lat !== 0 && data.lon !== 0) {
+        latestLat = data.lat;
+        latestLon = data.lon;
+
+        fixChip.textContent = '3D Fix Locked';
+        fixChip.className = 'status-chip locked';
+        coordText.textContent = `${latestLat.toFixed(6)}, ${latestLon.toFixed(6)}`;
+        mapPlaceholder.classList.add('hidden');
+
+        directionsBtn.disabled = false;
+        openMapsBtn.disabled = false;
+        pinBtn.disabled = false;
+        copyBtn.disabled = false;
+
+        // Refresh embedded Google Map every 6 seconds to keep smooth UX
+        const now = Date.now();
+        if (now - lastMapUpdate > 6000) {
+          lastMapUpdate = now;
+          gmapFrame.src = `https://maps.google.com/maps?q=${latestLat},${latestLon}&z=16&output=embed`;
+        }
+      } else {
+        fixChip.textContent = 'Searching Satellites';
+        fixChip.className = 'status-chip searching';
+      }
+    }
+
+    function onBleData(event) {
+      const chunk = new TextDecoder().decode(event.target.value);
+      rxBuffer += chunk;
+      let newlineIdx;
+      while ((newlineIdx = rxBuffer.indexOf('\n')) !== -1) {
+        const line = rxBuffer.slice(0, newlineIdx).trim();
+        rxBuffer = rxBuffer.slice(newlineIdx + 1);
+        if (!line) continue;
+        try {
+          const parsed = JSON.parse(line);
+          handleTelemetry(parsed);
+        } catch (err) {
+          console.warn('Partial JSON frame skipped:', line);
+        }
+      }
+    }
+
+    async function toggleBluetooth() {
+      if (!navigator.bluetooth) {
+        showToast('Web Bluetooth not supported in this browser. Use Chrome or Edge.');
+        return;
+      }
+
+      if (bleDevice && bleDevice.gatt.connected) {
+        bleDevice.gatt.disconnect();
+        return;
+      }
+
+      try {
+        subStatus.textContent = 'Scanning for ESP32-GP02-Tracker...';
+        bleDevice = await navigator.bluetooth.requestDevice({
+          filters: [{ namePrefix: 'ESP32' }],
+          optionalServices: [SERVICE_UUID]
+        });
+
+        bleDevice.addEventListener('gattserverdisconnected', () => {
+          connectBtn.classList.remove('connected');
+          brandIcon.classList.remove('connected');
+          connectLabel.textContent = 'Connect ESP32';
+          subStatus.textContent = 'Disconnected from ESP32';
+          fixChip.textContent = 'Disconnected';
+          fixChip.className = 'status-chip';
+          showToast('Bluetooth disconnected');
+        });
+
+        const server = await bleDevice.gatt.connect();
+        const service = await server.getPrimaryService(SERVICE_UUID);
+        const txChar = await service.getCharacteristic(TX_CHAR_UUID);
+
+        await txChar.startNotifications();
+        txChar.addEventListener('characteristicvaluechanged', onBleData);
+
+        connectBtn.classList.add('connected');
+        brandIcon.classList.add('connected');
+        connectLabel.textContent = 'Connected';
+        subStatus.textContent = `Paired with ${bleDevice.name}`;
+        fixChip.textContent = 'Searching Satellites';
+        fixChip.className = 'status-chip searching';
+        showToast('Connected to ' + bleDevice.name);
+      } catch (error) {
+        subStatus.textContent = 'Ready to pair via Web Bluetooth';
+        if (error.name !== 'NotFoundError') {
+          showToast('BLE Error: ' + error.message);
+        }
+      }
+    }
+
+    connectBtn.addEventListener('click', toggleBluetooth);
+
+    directionsBtn.addEventListener('click', () => {
+      if (latestLat === null) return;
+      const url = `https://www.google.com/maps/dir/?api=1&destination=${latestLat},${latestLon}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    openMapsBtn.addEventListener('click', () => {
+      if (latestLat === null) return;
+      const url = `https://www.google.com/maps/search/?api=1&query=${latestLat},${latestLon}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (latestLat === null) return;
+      await navigator.clipboard.writeText(`${latestLat.toFixed(6)}, ${latestLon.toFixed(6)}`);
+      showToast('Coordinates copied to clipboard');
+    });
+
+    pinBtn.addEventListener('click', () => {
+      if (latestLat === null) return;
+      if (waypointsList.querySelector('p')) waypointsList.innerHTML = '';
+      const item = document.createElement('div');
+      item.className = 'waypoint-item';
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      item.innerHTML = `
+        <span><strong>${latestLat.toFixed(5)}, ${latestLon.toFixed(5)}</strong> · ${timeStr}</span>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${latestLat},${latestLon}" target="_blank" rel="noopener">Navigate →</a>
+      `;
+      waypointsList.prepend(item);
+      showToast('Waypoint pinned');
+    });
+  </script>
+</body>
+</html>
