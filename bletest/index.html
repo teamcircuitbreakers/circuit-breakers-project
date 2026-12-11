@@ -56,11 +56,11 @@
       gap: 16px;
     }
 
-    /* Top Header (Google Home Style) */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 8px 4px;
       animation: fadeSlideDown 0.6s var(--ease-spring) both;
     }
@@ -99,7 +99,6 @@
       margin-top: 2px;
     }
 
-    /* Pill Connect Button */
     .btn-pill {
       border: none;
       outline: none;
@@ -116,6 +115,7 @@
       color: #071326;
       transition: transform 0.25s var(--ease-spring), box-shadow 0.3s ease, background 0.3s ease;
       box-shadow: 0 6px 20px rgba(138, 180, 248, 0.22);
+      white-space: nowrap;
     }
 
     .btn-pill:hover {
@@ -150,7 +150,85 @@
       animation: ripple 1.8s infinite ease-out;
     }
 
-    /* Main Grid */
+    /* Preflight Bar */
+    .preflight-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: cardRise 0.55s var(--ease-spring) both;
+    }
+
+    .preflight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preflight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .check-pill.ok {
+      background: var(--success-container);
+      color: var(--success);
+      border-color: rgba(129, 201, 149, 0.28);
+    }
+
+    .check-pill.warn {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: rgba(253, 214, 99, 0.28);
+    }
+
+    .check-pill.bad {
+      background: var(--danger-container);
+      color: var(--danger);
+      border-color: rgba(242, 139, 130, 0.28);
+    }
+
+    .btn-mini {
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--surface-3);
+    }
+
+    .btn-mini:active {
+      transform: scale(0.96);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -161,9 +239,12 @@
       .grid {
         grid-template-columns: 1fr;
       }
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
-    /* Cards */
     .card {
       background: var(--surface-1);
       border: 1px solid var(--border);
@@ -172,9 +253,6 @@
       transition: transform 0.4s var(--ease-spring), background 0.3s ease, border-color 0.3s ease;
       animation: cardRise 0.65s var(--ease-spring) both;
     }
-
-    .card:nth-child(2) { animation-delay: 0.06s; }
-    .card:nth-child(3) { animation-delay: 0.12s; }
 
     .card-header {
       display: flex;
@@ -212,7 +290,6 @@
       color: var(--warning);
     }
 
-    /* Map Container */
     .map-card {
       display: flex;
       flex-direction: column;
@@ -222,7 +299,7 @@
     .map-frame-wrap {
       position: relative;
       width: 100%;
-      height: 330px;
+      height: 310px;
       border-radius: var(--radius-lg);
       overflow: hidden;
       background: var(--surface-2);
@@ -234,7 +311,6 @@
       height: 100%;
       border: 0;
       filter: invert(90%) hue-rotate(180deg) contrast(95%);
-      transition: opacity 0.45s ease;
     }
 
     .map-placeholder {
@@ -278,7 +354,6 @@
       animation: ripple 2.2s infinite ease-out;
     }
 
-    /* Coordinates Banner */
     .coord-row {
       display: flex;
       align-items: center;
@@ -303,13 +378,11 @@
     }
 
     .coord-values strong {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
     }
 
-    /* Action Tiles (Google Home Control Pills) */
     .action-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -359,14 +432,12 @@
       color: var(--text-primary);
     }
 
-    /* Right Column Metrics */
     .metrics-stack {
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* HDOP Dial Card */
     .hdop-hero {
       display: flex;
       align-items: center;
@@ -428,7 +499,6 @@
       color: var(--text-secondary);
     }
 
-    /* Telemetry Mini Cards */
     .mini-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -442,13 +512,9 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: background 0.3s ease;
     }
 
     .mini-tile .label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
       font-size: 0.76rem;
       color: var(--text-secondary);
     }
@@ -466,33 +532,20 @@
       margin-left: 2px;
     }
 
-    /* Saved Waypoints Drawer */
-    .waypoints-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 150px;
-      overflow-y: auto;
-    }
-
-    .waypoint-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .diag-log {
       background: var(--surface-2);
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 0.82rem;
-      animation: fadeSlideUp 0.35s var(--ease-spring) both;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      max-height: 135px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
-    .waypoint-item a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -526,11 +579,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     @keyframes ripple {
       0% { transform: scale(0.9); opacity: 0.8; }
       100% { transform: scale(1.7); opacity: 0; }
@@ -539,7 +587,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" id="brandIcon">
@@ -550,7 +597,7 @@
         </div>
         <div class="brand-title">
           <h1>GP-02 Live Tracker</h1>
-          <p id="subStatus">Ready to pair via Web Bluetooth</p>
+          <p id="subStatus">teamcircuitbreakers.in/bletest</p>
         </div>
       </div>
 
@@ -560,17 +607,26 @@
       </button>
     </header>
 
-    <!-- Main Content -->
+    <!-- Phone & Browser Preflight Checks -->
+    <section class="preflight-card">
+      <div class="preflight-top">
+        <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-secondary);">Device & Permission Readiness</span>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-mini" id="reqLocBtn">Enable Location</button>
+          <button class="btn-mini" id="recheckBtn">Re-check All</button>
+        </div>
+      </div>
+      <div class="preflight-pills">
+        <span class="check-pill" id="pillBrowser">Browser: Checking...</span>
+        <span class="check-pill" id="pillBtRadio">Bluetooth Radio: Checking...</span>
+        <span class="check-pill" id="pillLocation">Location Permission: Checking...</span>
+      </div>
+    </section>
+
     <main class="grid">
-      <!-- Left: Google Maps & Navigation Controls -->
       <section class="card map-card">
         <div class="card-header">
           <div class="card-label">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
-              <line x1="9" y1="3" x2="9" y2="18"/>
-              <line x1="15" y1="6" x2="15" y2="21"/>
-            </svg>
             <span>Live Map View</span>
           </div>
           <span class="status-chip" id="fixChip">Disconnected</span>
@@ -582,11 +638,11 @@
             <div class="radar">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="2"/>
-                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/>
               </svg>
             </div>
             <strong style="color: var(--text-primary); font-weight: 500;">Awaiting Satellite Fix</strong>
-            <span style="font-size: 0.8rem; max-width: 260px;">Connect to your ESP32 over Bluetooth. Google Maps will center automatically once valid coordinates arrive.</span>
+            <span style="font-size: 0.8rem; max-width: 260px;">Pair with ESP32-GP02-Tracker over Bluetooth to plot live GP-02 coordinates on Google Maps.</span>
           </div>
         </div>
 
@@ -598,7 +654,6 @@
           <span style="font-size: 0.78rem; color: var(--text-secondary);" id="utcText">UTC --:--:--</span>
         </div>
 
-        <!-- Google Maps Integration Controls -->
         <div class="action-grid">
           <button class="tile-btn primary-tile" id="directionsBtn" disabled>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -616,26 +671,21 @@
             <span>Open in Maps</span>
           </button>
 
-          <button class="tile-btn" id="pinBtn" disabled>
+          <button class="tile-btn" id="copyBtn" disabled>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
-            <span>Pin Waypoint</span>
+            <span>Copy Coords</span>
           </button>
         </div>
       </section>
 
-      <!-- Right: Signal Quality & Telemetry -->
       <div class="metrics-stack">
         <section class="card">
           <div class="card-header">
-            <div class="card-label">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-              </svg>
-              <span>Signal Geometry & Telemetry</span>
-            </div>
-            <span style="font-size: 0.76rem; color: var(--text-secondary);" id="bytesText">0 B RX</span>
+            <div class="card-label"><span>Signal & Telemetry</span></div>
+            <span style="font-size: 0.76rem; color: var(--text-secondary);" id="bytesText">0 B UART</span>
           </div>
 
           <div class="hdop-hero">
@@ -673,21 +723,12 @@
           </div>
         </section>
 
-        <!-- Pinned Waypoints Card -->
         <section class="card">
           <div class="card-header">
-            <div class="card-label">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-              </svg>
-              <span>Pinned Waypoints</span>
-            </div>
-            <button id="copyBtn" style="background:none;border:none;color:var(--accent);font-size:0.78rem;cursor:pointer;font-family:inherit;" disabled>Copy Coords</button>
+            <div class="card-label"><span>Diagnostic Log</span></div>
+            <button class="btn-mini" id="clearLogBtn">Clear</button>
           </div>
-          <div class="waypoints-list" id="waypointsList">
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">No waypoints pinned yet. Lock a GPS fix and tap <strong>Pin Waypoint</strong>.</p>
-          </div>
+          <div class="diag-log" id="diagLog">Initializing preflight checks...</div>
         </section>
       </div>
     </main>
@@ -709,6 +750,11 @@
     const connectLabel = document.getElementById('connectLabel');
     const brandIcon = document.getElementById('brandIcon');
     const subStatus = document.getElementById('subStatus');
+    const pillBrowser = document.getElementById('pillBrowser');
+    const pillBtRadio = document.getElementById('pillBtRadio');
+    const pillLocation = document.getElementById('pillLocation');
+    const reqLocBtn = document.getElementById('reqLocBtn');
+    const recheckBtn = document.getElementById('recheckBtn');
     const fixChip = document.getElementById('fixChip');
     const mapPlaceholder = document.getElementById('mapPlaceholder');
     const gmapFrame = document.getElementById('gmapFrame');
@@ -725,49 +771,118 @@
     const bytesText = document.getElementById('bytesText');
     const directionsBtn = document.getElementById('directionsBtn');
     const openMapsBtn = document.getElementById('openMapsBtn');
-    const pinBtn = document.getElementById('pinBtn');
     const copyBtn = document.getElementById('copyBtn');
-    const waypointsList = document.getElementById('waypointsList');
+    const diagLog = document.getElementById('diagLog');
+    const clearLogBtn = document.getElementById('clearLogBtn');
     const toast = document.getElementById('toast');
+
+    function logMsg(msg) {
+      const t = new Date().toLocaleTimeString([], { hour12: false });
+      diagLog.textContent = `[${t}] ${msg}\n` + diagLog.textContent;
+    }
 
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function setPill(el, cls, text) {
+      el.className = 'check-pill ' + cls;
+      el.textContent = text;
+    }
+
+    async function checkLocationPermission(promptIfNeeded = false) {
+      if (!('geolocation' in navigator)) {
+        setPill(pillLocation, 'bad', 'Location API: Unsupported');
+        return false;
+      }
+
+      try {
+        if (navigator.permissions && navigator.permissions.query) {
+          const perm = await navigator.permissions.query({ name: 'geolocation' });
+          if (perm.state === 'granted') {
+            setPill(pillLocation, 'ok', 'Location Permission: Granted');
+            return true;
+          }
+          if (perm.state === 'denied') {
+            setPill(pillLocation, 'bad', 'Location Permission: Blocked in Browser');
+            logMsg('Location permission is blocked in site settings.');
+            return false;
+          }
+        }
+      } catch (_) {}
+
+      if (!promptIfNeeded) {
+        setPill(pillLocation, 'warn', 'Location Permission: Tap Enable Location');
+        return false;
+      }
+
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+          () => {
+            setPill(pillLocation, 'ok', 'Location Permission: Granted');
+            logMsg('Location permission granted.');
+            resolve(true);
+          },
+          (err) => {
+            setPill(pillLocation, 'warn', 'Location Check: ' + err.message);
+            logMsg('Location request note: ' + err.message);
+            resolve(false);
+          },
+          { timeout: 6000, maximumAge: 60000 }
+        );
+      });
+    }
+
+    async function runPreflightChecks(promptLoc = false) {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      if (!navigator.bluetooth) {
+        if (isIOS) {
+          setPill(pillBrowser, 'bad', 'iOS Browser: Web Bluetooth Unsupported');
+          logMsg('iOS Safari/Chrome uses WebKit without Web Bluetooth. Use Bluefy on iOS.');
+        } else {
+          setPill(pillBrowser, 'bad', 'Browser: Web Bluetooth Unavailable');
+          logMsg('navigator.bluetooth missing. Use Chrome or Edge.');
+        }
+        setPill(pillBtRadio, 'bad', 'Bluetooth Radio: Unavailable');
+        await checkLocationPermission(promptLoc);
+        return false;
+      }
+
+      setPill(pillBrowser, 'ok', 'Browser: Web Bluetooth Ready');
+
+      try {
+        const available = await navigator.bluetooth.getAvailability();
+        if (available) {
+          setPill(pillBtRadio, 'ok', 'Bluetooth Radio: Available / On');
+        } else {
+          setPill(pillBtRadio, 'bad', 'Bluetooth Radio: Off or Unavailable');
+          logMsg('Bluetooth radio reports unavailable/off. Turn Bluetooth ON on your phone.');
+        }
+      } catch (e) {
+        setPill(pillBtRadio, 'warn', 'Bluetooth Radio: Check on Scan');
+        logMsg('getAvailability() note: ' + e.message);
+      }
+
+      await checkLocationPermission(promptLoc);
+      return true;
     }
 
     function updateHdopVisual(hdop) {
       hdopVal.textContent = hdop.toFixed(2);
       const circumference = 176;
-      let quality = 0;
-      let label = 'Poor geometry (> 20)';
-      let color = 'var(--danger)';
+      let quality = 12, label = 'Weak geometry (> 20)', color = 'var(--danger)';
 
-      if (hdop <= 2.0) {
-        quality = 98;
-        label = 'Excellent precision';
-        color = 'var(--success)';
-      } else if (hdop <= 5.0) {
-        quality = 80;
-        label = 'Good outdoor lock';
-        color = 'var(--success)';
-      } else if (hdop <= 10.0) {
-        quality = 55;
-        label = 'Moderate sky view';
-        color = 'var(--warning)';
-      } else if (hdop <= 20.0) {
-        quality = 30;
-        label = 'Fair — move closer to sky';
-        color = 'var(--warning)';
-      } else {
-        quality = 12;
-        label = 'Weak geometry — acquiring';
-        color = 'var(--danger)';
-      }
+      if (hdop <= 2.0) { quality = 98; label = 'Excellent precision'; color = 'var(--success)'; }
+      else if (hdop <= 5.0) { quality = 80; label = 'Good outdoor lock'; color = 'var(--success)'; }
+      else if (hdop <= 10.0) { quality = 55; label = 'Moderate sky view'; color = 'var(--warning)'; }
+      else if (hdop <= 20.0) { quality = 30; label = 'Fair — move closer to sky'; color = 'var(--warning)'; }
 
-      const offset = circumference - (quality / 100) * circumference;
-      hdopRing.style.strokeDashoffset = offset;
+      hdopRing.style.strokeDashoffset = circumference - (quality / 100) * circumference;
       hdopRing.style.stroke = color;
       hdopVal.style.color = color;
       hdopRating.textContent = label;
@@ -782,25 +897,19 @@
       utcText.textContent = 'UTC ' + (data.utc || '--:--:--');
       bytesText.textContent = (data.chars || 0) + ' B UART';
 
-      if (typeof data.hdop === 'number') {
-        updateHdopVisual(data.hdop);
-      }
+      if (typeof data.hdop === 'number') updateHdopVisual(data.hdop);
 
       if (data.fix && data.lat !== 0 && data.lon !== 0) {
         latestLat = data.lat;
         latestLon = data.lon;
-
         fixChip.textContent = '3D Fix Locked';
         fixChip.className = 'status-chip locked';
         coordText.textContent = `${latestLat.toFixed(6)}, ${latestLon.toFixed(6)}`;
         mapPlaceholder.classList.add('hidden');
-
         directionsBtn.disabled = false;
         openMapsBtn.disabled = false;
-        pinBtn.disabled = false;
         copyBtn.disabled = false;
 
-        // Refresh embedded Google Map every 6 seconds to keep smooth UX
         const now = Date.now();
         if (now - lastMapUpdate > 6000) {
           lastMapUpdate = now;
@@ -813,25 +922,21 @@
     }
 
     function onBleData(event) {
-      const chunk = new TextDecoder().decode(event.target.value);
-      rxBuffer += chunk;
-      let newlineIdx;
-      while ((newlineIdx = rxBuffer.indexOf('\n')) !== -1) {
-        const line = rxBuffer.slice(0, newlineIdx).trim();
-        rxBuffer = rxBuffer.slice(newlineIdx + 1);
+      rxBuffer += new TextDecoder().decode(event.target.value);
+      let idx;
+      while ((idx = rxBuffer.indexOf('\n')) !== -1) {
+        const line = rxBuffer.slice(0, idx).trim();
+        rxBuffer = rxBuffer.slice(idx + 1);
         if (!line) continue;
-        try {
-          const parsed = JSON.parse(line);
-          handleTelemetry(parsed);
-        } catch (err) {
-          console.warn('Partial JSON frame skipped:', line);
-        }
+        try { handleTelemetry(JSON.parse(line)); } catch (_) {}
       }
     }
 
     async function toggleBluetooth() {
+      await runPreflightChecks(true);
+
       if (!navigator.bluetooth) {
-        showToast('Web Bluetooth not supported in this browser. Use Chrome or Edge.');
+        showToast('Web Bluetooth not supported here. Use Chrome on Android or Bluefy on iOS.');
         return;
       }
 
@@ -841,7 +946,9 @@
       }
 
       try {
-        subStatus.textContent = 'Scanning for ESP32-GP02-Tracker...';
+        subStatus.textContent = 'Opening Bluetooth device picker...';
+        logMsg('Requesting BLE device (ESP32-GP02-Tracker)...');
+
         bleDevice = await navigator.bluetooth.requestDevice({
           filters: [{ namePrefix: 'ESP32' }],
           optionalServices: [SERVICE_UUID]
@@ -854,10 +961,12 @@
           subStatus.textContent = 'Disconnected from ESP32';
           fixChip.textContent = 'Disconnected';
           fixChip.className = 'status-chip';
+          logMsg('BLE device disconnected.');
           showToast('Bluetooth disconnected');
         });
 
         const server = await bleDevice.gatt.connect();
+        logMsg('GATT connected. Reading UART service...');
         const service = await server.getPrimaryService(SERVICE_UUID);
         const txChar = await service.getCharacteristic(TX_CHAR_UUID);
 
@@ -870,48 +979,41 @@
         subStatus.textContent = `Paired with ${bleDevice.name}`;
         fixChip.textContent = 'Searching Satellites';
         fixChip.className = 'status-chip searching';
+        logMsg(`Notifications active on ${bleDevice.name}.`);
         showToast('Connected to ' + bleDevice.name);
       } catch (error) {
-        subStatus.textContent = 'Ready to pair via Web Bluetooth';
-        if (error.name !== 'NotFoundError') {
+        subStatus.textContent = 'teamcircuitbreakers.in/bletest';
+        logMsg(`BLE Error [${error.name}]: ${error.message}`);
+        if (error.name === 'NotFoundError') {
+          showToast('No device selected or ESP32 already connected to PC.');
+        } else {
           showToast('BLE Error: ' + error.message);
         }
       }
     }
 
     connectBtn.addEventListener('click', toggleBluetooth);
+    reqLocBtn.addEventListener('click', () => checkLocationPermission(true));
+    recheckBtn.addEventListener('click', () => runPreflightChecks(true));
+    clearLogBtn.addEventListener('click', () => { diagLog.textContent = ''; });
 
     directionsBtn.addEventListener('click', () => {
       if (latestLat === null) return;
-      const url = `https://www.google.com/maps/dir/?api=1&destination=${latestLat},${latestLon}`;
-      window.open(url, '_blank', 'noopener');
+      window.open(`https://www.google.com/maps/dir/?api=1&destination=${latestLat},${latestLon}`, '_blank', 'noopener');
     });
 
     openMapsBtn.addEventListener('click', () => {
       if (latestLat === null) return;
-      const url = `https://www.google.com/maps/search/?api=1&query=${latestLat},${latestLon}`;
-      window.open(url, '_blank', 'noopener');
+      window.open(`https://www.google.com/maps/search/?api=1&query=${latestLat},${latestLon}`, '_blank', 'noopener');
     });
 
     copyBtn.addEventListener('click', async () => {
       if (latestLat === null) return;
       await navigator.clipboard.writeText(`${latestLat.toFixed(6)}, ${latestLon.toFixed(6)}`);
-      showToast('Coordinates copied to clipboard');
+      showToast('Coordinates copied');
     });
 
-    pinBtn.addEventListener('click', () => {
-      if (latestLat === null) return;
-      if (waypointsList.querySelector('p')) waypointsList.innerHTML = '';
-      const item = document.createElement('div');
-      item.className = 'waypoint-item';
-      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      item.innerHTML = `
-        <span><strong>${latestLat.toFixed(5)}, ${latestLon.toFixed(5)}</strong> · ${timeStr}</span>
-        <a href="https://www.google.com/maps/dir/?api=1&destination=${latestLat},${latestLon}" target="_blank" rel="noopener">Navigate →</a>
-      `;
-      waypointsList.prepend(item);
-      showToast('Waypoint pinned');
-    });
+    runPreflightChecks(false);
   </script>
 </body>
 </html>
